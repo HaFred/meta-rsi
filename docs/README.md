@@ -9,7 +9,18 @@ Start at the top for a guided reading path, or jump directly to the experiment, 
 - **New to meta-rsi (10 min):** [Repository Overview](../README.md) → [Experiments Overview](experiments/README.md) → [Splits & Scores](walkthrough/07-data-splits-and-scores.md)
 - **System design & GEPA protocol:** [Design Walkthrough Chapters 01–07](walkthrough/README.md) → [Service Topology](walkthrough/04-service-topology.md) → [Search Boundary](walkthrough/05-search-boundary.md) → [GEPA Loops](walkthrough/06-gepa-loops.md)
 - **Auditing actual traces & media provenance:** [Run, Harness & Timing Index](examples/README.md) → [Town-Fair 5-Clip Trace](examples/11-town-fair-longform-production.md) → [Tea-Farm Rejection Trace](examples/11-tea-farm-longform-production.md)
+- **JiuwenSwarm middleware integration:** [Meta-RSI 接入 JiuwenSwarm 设计](../meta-rsi-接入jiuwen.md) → [Jiuwen 现状核对](jiuwen/jiuwen_proof.md) → [PROSE Middleware Contract](jiuwen/prose-middleware.md)
 - **Research positioning (L1–L5) & next steps:** [RSI Levels & Roadmap](walkthrough/18-rsi-levels-comparison-and-roadmap.md) → [2026 Video RSI Analysis (ZH)](research/video-rsi-2026-analysis.md)
+
+---
+
+## Middleware & JiuwenSwarm Integration
+
+| Page | Description |
+| --- | --- |
+| [Meta-RSI 接入 JiuwenSwarm 设计 (ZH)](../meta-rsi-接入jiuwen.md) | Architecture, pain points, shared GEPA middleware state machine, and H3-RSI + OmniRSI dual-provider integration plan |
+| [JiuwenSwarm 现状核对 (ZH)](jiuwen/jiuwen_proof.md) | Evidence audit table for JiuwenDesign, default Harness RSI, local recovery failures, and OmniRSI baselines |
+| [PROSE Search Middleware](jiuwen/prose-middleware.md) | Shared GEPA / greedy search engine contract, pinned `omni-rsi` core digest, checkpoint/resume semantics, and verification |
 
 ---
 
@@ -37,6 +48,7 @@ Full reports, per-case score tables, artifact inventories, and caveats for all t
 | [Single-Clip RSI](experiments/single-clip-101214.md) | `101214_1strun` | **Promoted (`gepa-base.1`)** — 13-iteration GEPA trace, clip previews, prompt diffs, validity guard, and repro commands |
 | [Longform RSI: Gate Accepted](experiments/longform-101416.md) | `101416_1strun` | **Gate passed (+0.03206), store unchanged** — 5-clip sequential search, per-case Promotion/Test tables, byte-proof video mapping, and recovered archive inventory |
 | [Longform RSI: Gate Rejected](experiments/longform-101704.md) | `101704_1strun` | **Gate rejected** — memory-only winner starting from `gepa-base.2`, figure caption corrections, and exact frame/video mappings |
+| [五段长程实验报告 (ZH)](experiments/longform-v1-rsi-report-zh.md) | Longform v1 | Chinese longform v1 report with Promotion (`harbor-dawn`) and Test (`subway-musician`) base-vs-best visual comparisons |
 
 ---
 

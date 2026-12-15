@@ -2,6 +2,7 @@
 
 <p align="center">
   <a href="docs/README.md">Docs</a> ·
+  <a href="meta-rsi-接入jiuwen.md">JiuwenSwarm Design</a> ·
   <a href="docs/walkthrough/README.md">Walkthrough</a> ·
   <a href="docs/experiments/README.md">Experiments</a> ·
   <a href="docs/examples/README.md">Worked Examples</a> ·
@@ -134,8 +135,9 @@ Start with the [Documentation Hub](docs/README.md) for guided reading paths, or 
 
 | Section | Links |
 | --- | --- |
+| **Design & Middleware** | [Meta-RSI 接入 JiuwenSwarm 设计 (ZH)](meta-rsi-接入jiuwen.md) · [Jiuwen 现状核对](docs/jiuwen/jiuwen_proof.md) · [PROSE Middleware Contract](docs/jiuwen/prose-middleware.md) |
 | **Start & Walkthrough** | [Docs Hub](docs/README.md) · [18-Chapter Design Walkthrough](docs/walkthrough/README.md) · [Service Topology](docs/walkthrough/04-service-topology.md) · [GEPA Loops](docs/walkthrough/06-gepa-loops.md) · [Splits & S/R Scores](docs/walkthrough/07-data-splits-and-scores.md) |
-| **Experiment Reports** | [Experiments Overview](docs/experiments/README.md) · [Single-Clip `101214_1strun` (Promoted)](docs/experiments/single-clip-101214.md) · [Longform `101416_1strun` (Gate Passed)](docs/experiments/longform-101416.md) · [Longform `101704_1strun` (Rejected)](docs/experiments/longform-101704.md) |
+| **Experiment Reports** | [Experiments Overview](docs/experiments/README.md) · [Single-Clip `101214_1strun` (Promoted)](docs/experiments/single-clip-101214.md) · [Longform `101416_1strun` (Gate Passed)](docs/experiments/longform-101416.md) · [Longform `101704_1strun` (Rejected)](docs/experiments/longform-101704.md) · [五段长程实验报告 (ZH)](docs/experiments/longform-v1-rsi-report-zh.md) |
 | **Worked Examples** | [Run, Harness & Timing Index](docs/examples/README.md) · [Single-Clip Prompt Lifecycle](docs/examples/08-script-rewrite-prompt-lifecycle.md) · [Town-Fair 5-Clip Trace](docs/examples/11-town-fair-longform-production.md) · [Tea-Farm Rejection Trace](docs/examples/11-tea-farm-longform-production.md) |
 | **Reference & Research** | [Benchmarks & `ProjectSpec` Schema](docs/reference/benchmarks.md) · [2026 Video RSI Analysis & Roadmap (ZH)](docs/research/video-rsi-2026-analysis.md) · [Scoring & Promotion Summary (ZH)](docs/README_CN.md) |
 
@@ -146,8 +148,10 @@ Start with the [Documentation Hub](docs/README.md) for guided reading paths, or 
 ```text
 meta-rsi/
 ├── README.md                  # Top-level overview & results summary (this file)
+├── meta-rsi-接入jiuwen.md     # Meta-RSI × JiuwenSwarm integration design (ZH)
 ├── docs/                      # All documentation, walkthroughs, reports, examples & media
 │   ├── README.md              # Documentation hub & reading paths
+│   ├── jiuwen/                # JiuwenSwarm evidence audit & PROSE middleware contract
 │   ├── walkthrough/           # 18-chapter architecture, protocol & lineage walkthrough
 │   ├── experiments/           # Full reports for 101214, 101416, and 101704
 │   ├── examples/              # End-to-end worked traces, harness YAMLs & run timings
