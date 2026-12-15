@@ -10,13 +10,16 @@
   <a href="docs/README_CN.md">中文摘要</a>
 </p>
 
-**meta-rsi** is the experimental evidence and documentation repository for **Harness RSI × MiniMax-H3** ([verl-omni RFC #748](https://github.com/verl-project/verl-omni/issues/748)). Holding MiniMax-H3 and all agent/judge models **frozen**, an outer [GEPA](https://github.com/gepa-ai/gepa) search loop iteratively rewrites the harness's text prompts and shared memory, scores candidates on fixed splits, and gates deployment on an independent held-out Promotion split.
+**meta-rsi** is a **Meta Recursive Self-Improvement (RSI) Search Middleware** designed to sit above frozen or evolving target stacks—separating bounded candidate mutation, disjoint-split scoring, independent held-out Promotion gating, and verifiable champion lineage.
 
-This repository archives **three real H3 experiments**—one single-clip run (`101214_1strun`) and two five-clip longform runs (`101416_1strun` and `101704_1strun`)—together with source task specs, recovered run logs, animated previews, and full step-by-step traces.
+It spans two complementary RSI tracks:
+
+- **MiniMax-H3 Video Generation (archived end-to-end evidence here; [verl-omni RFC #748](https://github.com/verl-project/verl-omni/issues/748)):** Holding MiniMax-H3 and all production, reflection, and judge models **frozen**, an outer [GEPA](https://github.com/gepa-ai/gepa) search loop iteratively rewrites reusable harness prompts and shared memory, ranks candidates on Validation, and gates promotion on held-out tasks. This repository archives **three real H3 runs**—one single-clip run (`101214_1strun`) and two five-clip longform runs (`101416_1strun` and `101704_1strun`)—with source task specs, recovered ledgers, animated previews, and full step-by-step traces.
+- **Infra-level RSI & Joint Co-Evolution:** Extending the same meta-search middleware contract—bounded edits, reproducible evaluation harnesses, regression guards, and gated champion promotion—to infrastructure-level RL training stacks (such as [`verl-rsi`](https://github.com/verl-project/verl-rsi) / [`verl-omni`](https://github.com/verl-project/verl-omni) for train–rollout consistency and throughput optimization) and future harness–model joint optimization ([Parallel Optimization](docs/walkthrough/15-joint-optimization.md) · [L1–L5 Roadmap](docs/walkthrough/18-rsi-levels-comparison-and-roadmap.md)).
 
 ---
 
-## Key Results at a Glance
+## MiniMax-H3 Results at a Glance
 
 Scores use different evaluation units and policies across single-clip and five-clip runs; always compare **base vs. winner within the same run**.
 
@@ -30,9 +33,9 @@ Scores use different evaluation units and policies across single-clip and five-c
 
 ---
 
-## How It Works
+## How the Middleware Works
 
-Every evaluation executes one candidate harness end to end with **frozen H3, production LLM, reflection LLM, and judge services**. In longform runs, one case is a complete five-segment project (`t2va` for segment 1, then `fl2va` conditioned on the preceding segment's last frame and visually confirmed `StoryState` for segments 2–5, stitched by FFmpeg into a 620-frame / ~25.83 s `timeline.mp4`).
+Across both harness-level and infra-level RSI, `meta-rsi` enforces a strict separation between **candidate execution** and **outer search & gating**. In the archived MiniMax-H3 video runs, every evaluation executes one candidate harness end to end with **frozen H3, production LLM, reflection LLM, and judge services**. For five-clip longform runs, one case is a complete sequential project (`t2va` for segment 1, then `fl2va` conditioned on the preceding segment's last frame and visually confirmed `StoryState` for segments 2–5, stitched by FFmpeg into a 620-frame / ~25.83 s `timeline.mp4`).
 
 ```mermaid
 flowchart LR

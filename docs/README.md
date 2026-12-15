@@ -1,6 +1,6 @@
 # meta-rsi Documentation
 
-Welcome to the **meta-rsi** documentation. This repository documents and archives frozen-model **Harness RSI × MiniMax-H3** experiments—where GEPA searches reusable agent prompts and memory while H3, production LLMs, and judges stay fixed.
+Welcome to the **meta-rsi** documentation—covering the **Meta Recursive Self-Improvement Search Middleware** across **MiniMax-H3 video generation** (archived frozen-model GEPA harness search runs) and **infra-level RSI** positioning and roadmap.
 
 Start at the top for a guided reading path, or jump directly to the experiment, worked trace, or schema reference you need.
 
