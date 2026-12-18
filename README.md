@@ -11,12 +11,64 @@
   <a href="docs/README_CN.md">中文摘要</a>
 </p>
 
-**meta-rsi** is a **Meta Recursive Self-Improvement (RSI) Search Middleware** designed to sit above frozen or evolving target stacks—separating bounded candidate mutation, disjoint-split scoring, independent held-out Promotion gating, and verifiable champion lineage.
+**meta-rsi** (previously known as `H3-RSI`) is a **Meta Recursive Self-Improvement (RSI) Search Middleware** designed to sit above frozen or evolving target stacks—separating bounded candidate mutation, disjoint-split scoring, independent held-out Promotion gating, and verifiable champion lineage.
 
 It spans two complementary RSI tracks:
 
 - **MiniMax-H3 Video Generation (archived end-to-end evidence here; [verl-omni RFC #748](https://github.com/verl-project/verl-omni/issues/748)):** Holding MiniMax-H3 and all production, reflection, and judge models **frozen**, an outer [GEPA](https://github.com/gepa-ai/gepa) search loop iteratively rewrites reusable harness prompts and shared memory, ranks candidates on Validation, and gates promotion on held-out tasks. This repository archives **three real H3 runs**—one single-clip run (`101214_1strun`) and two five-clip longform runs (`101416_1strun` and `101704_1strun`)—with source task specs, recovered ledgers, animated previews, and full step-by-step traces.
 - **Infra-level RSI & Joint Co-Evolution:** Extending the same meta-search middleware contract—bounded edits, reproducible evaluation harnesses, regression guards, and gated champion promotion—to infrastructure-level RL training stacks (such as [`verl-rsi`](https://github.com/verl-project/verl-rsi) / [`verl-omni`](https://github.com/verl-project/verl-omni) for train–rollout consistency and throughput optimization) and future harness–model joint optimization ([Parallel Optimization](docs/walkthrough/15-joint-optimization.md) · [L1–L5 Roadmap](docs/walkthrough/18-rsi-levels-comparison-and-roadmap.md)).
+
+---
+
+## Longform Visual Showcase (`101416_1strun`)
+
+The four animated WebP previews below play complete five-segment [`town-fair`](benchmarks/longform_town_fair_5clip_v1.yaml) timelines (~25.83 s each: `umbrella-arrival` → `kite-park` → `fountain-arrival` → `bakery-prep` → `potter-opening`). Click any preview to open the source MP4 with audio.
+
+> [!NOTE]
+> **Reading these previews accurately:**
+> - All four videos are **Train productions** from `101416_1strun`, not held-out Promotion movies.
+> - **Seeds:** Base (`d16c2e95`), Storyboard (`3252791a`), and Final Winner (`c1912a62`) are Train **seed 1**; Round 1 Script (`c863aae2`) is Train **seed 0** (all resolved by byte identity against the 149 indexed timelines).
+> - **Validation scores shown below are means across the 4 Validation projects, not scores of these town-fair videos.** Remaining visual/audio defects (scene drift in later segments, audio jumps) remain visible alongside the gains.
+
+| Stage | Harness | Seed | Mean Val `S_project` / `R_project` | Full 5-Segment Preview (Click for MP4 + Audio) |
+| --- | --- | ---: | --- | --- |
+| **Base** | `d16c2e95` | 1 | 0.7293 / 0.7645 | <a href="docs/assets/media4.mp4"><img src="docs/previews/town-fair_d16c2e95_base.webp" width="360" alt="Base harness d16c2e95: complete five-segment town-fair timeline"></a> |
+| **1. Script rewrite** (Round 1) | `c863aae2` | 0 | 0.7437 / 0.7698 | <a href="docs/assets/media5.mp4"><img src="docs/previews/town-fair_c863aae2_script.webp" width="360" alt="Script rewrite c863aae2: complete five-segment town-fair timeline"></a> |
+| **2. Storyboard rewrite** (Round 7) | `3252791a` | 1 | 0.7477 / 0.7834 | <a href="docs/assets/media6.mp4"><img src="docs/previews/town-fair_3252791a_storyboard.webp" width="360" alt="Storyboard rewrite 3252791a: complete five-segment town-fair timeline"></a> |
+| **3. Script rewrite again** (Round 57 · **Winner**) | `c1912a62` | 1 | **0.7516** / 0.7672 | <a href="docs/assets/media7.mp4"><img src="docs/previews/town-fair_c1912a62_script-again.webp" width="360" alt="Final winner c1912a62: complete five-segment town-fair timeline"></a> |
+
+<details>
+<summary>Per-case Promotion &amp; Test R_project breakdown (101416_1strun)</summary>
+
+Winner `c1912a62` improves 6 of 8 Promotion cases (`mean_delta = +0.03206`, worst regression `−0.02498`, within the `0.05` cap) and both report-only Test cases:
+
+| Split | Project | Seed | Base `d16c2e95` | Winner `c1912a62` | Δ |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Promotion | `desert-caravan` | 0 | 0.81588 | 0.81996 | +0.00408 |
+| Promotion | `desert-caravan` | 1 | 0.81374 | 0.86180 | +0.04806 |
+| Promotion | `harbor-dawn` | 0 | 0.84378 | 0.82008 | -0.02370 |
+| Promotion | `harbor-dawn` | 1 | 0.73784 | 0.86494 | +0.12710 |
+| Promotion | `science-fair` | 0 | 0.74774 | 0.82600 | +0.07826 |
+| Promotion | `science-fair` | 1 | 0.73876 | 0.75238 | +0.01362 |
+| Promotion | `tea-farm` | 0 | 0.82538 | 0.85942 | +0.03404 |
+| Promotion | `tea-farm` | 1 | 0.81822 | 0.79324 | -0.02498 |
+| Test | `autumn-orchard` | 0 | 0.75014 | 0.75182 | +0.00168 |
+| Test | `subway-musician` | 0 | 0.67998 | 0.69390 | +0.01392 |
+
+</details>
+
+<details>
+<summary>Selected segment comparison (kite-park) &amp; byte-level preview provenance</summary>
+
+The `kite-park` segment asks for a child in a green jacket catching a falling paper kite. Both clips below are complete second segments (Train seed 1):
+
+| Requested action | Base `d16c2e95` | Winner `c1912a62` |
+| --- | --- | --- |
+| Child holding a kite (`kite-park`) | <a href="docs/assets/media4.mp4#t=5.166667,10.333333"><img src="docs/previews/town-fair_d16c2e95_kite-park.webp" width="330" alt="Base town-fair kite-park"></a> | <a href="docs/assets/media7.mp4#t=5.166667,10.333333"><img src="docs/previews/town-fair_c1912a62_kite-park.webp" width="330" alt="Final winner town-fair kite-park"></a> |
+
+Full byte-proof hashes (`sha256(timeline.mp4) == sha256(mediaN.mp4)`), `ProjectSpec` check mechanics, budget breakdown (716 H3 calls), and known limitations are documented in [Longform Run `101416_1strun`](docs/experiments/longform-101416.md) and [preview provenance](docs/previews/provenance.json).
+
+</details>
 
 ---
 
@@ -74,58 +126,6 @@ flowchart LR
 - **Four disjoint splits:** **Train** supplies reflection feedback; **Validation** selects the winner; **Promotion** independently gates acceptance against the frozen base; **Test** is report-only.
 
 See [Four Data Splits and the S / R Scores](docs/walkthrough/07-data-splits-and-scores.md) for exact formulas and source-code references, or [中文摘要](docs/README_CN.md) for a concise Chinese summary.
-
----
-
-## Longform Visual Showcase (`101416_1strun`)
-
-The four animated WebP previews below play complete five-segment [`town-fair`](benchmarks/longform_town_fair_5clip_v1.yaml) timelines (~25.83 s each: `umbrella-arrival` → `kite-park` → `fountain-arrival` → `bakery-prep` → `potter-opening`). Click any preview to open the source MP4 with audio.
-
-> [!NOTE]
-> **Reading these previews accurately:**
-> - All four videos are **Train productions** from `101416_1strun`, not held-out Promotion movies.
-> - **Seeds:** Base (`d16c2e95`), Storyboard (`3252791a`), and Final Winner (`c1912a62`) are Train **seed 1**; Round 1 Script (`c863aae2`) is Train **seed 0** (all resolved by byte identity against the 149 indexed timelines).
-> - **Validation scores shown below are means across the 4 Validation projects, not scores of these town-fair videos.** Remaining visual/audio defects (scene drift in later segments, audio jumps) remain visible alongside the gains.
-
-| Stage | Harness | Seed | Mean Val `S_project` / `R_project` | Full 5-Segment Preview (Click for MP4 + Audio) |
-| --- | --- | ---: | --- | --- |
-| **Base** | `d16c2e95` | 1 | 0.7293 / 0.7645 | <a href="docs/assets/media4.mp4"><img src="docs/previews/town-fair_d16c2e95_base.webp" width="360" alt="Base harness d16c2e95: complete five-segment town-fair timeline"></a> |
-| **1. Script rewrite** (Round 1) | `c863aae2` | 0 | 0.7437 / 0.7698 | <a href="docs/assets/media5.mp4"><img src="docs/previews/town-fair_c863aae2_script.webp" width="360" alt="Script rewrite c863aae2: complete five-segment town-fair timeline"></a> |
-| **2. Storyboard rewrite** (Round 7) | `3252791a` | 1 | 0.7477 / 0.7834 | <a href="docs/assets/media6.mp4"><img src="docs/previews/town-fair_3252791a_storyboard.webp" width="360" alt="Storyboard rewrite 3252791a: complete five-segment town-fair timeline"></a> |
-| **3. Script rewrite again** (Round 57 · **Winner**) | `c1912a62` | 1 | **0.7516** / 0.7672 | <a href="docs/assets/media7.mp4"><img src="docs/previews/town-fair_c1912a62_script-again.webp" width="360" alt="Final winner c1912a62: complete five-segment town-fair timeline"></a> |
-
-<details>
-<summary>Per-case Promotion &amp; Test R_project breakdown (101416_1strun)</summary>
-
-Winner `c1912a62` improves 6 of 8 Promotion cases (`mean_delta = +0.03206`, worst regression `−0.02498`, within the `0.05` cap) and both report-only Test cases:
-
-| Split | Project | Seed | Base `d16c2e95` | Winner `c1912a62` | Δ |
-| --- | --- | ---: | ---: | ---: | ---: |
-| Promotion | `desert-caravan` | 0 | 0.81588 | 0.81996 | +0.00408 |
-| Promotion | `desert-caravan` | 1 | 0.81374 | 0.86180 | +0.04806 |
-| Promotion | `harbor-dawn` | 0 | 0.84378 | 0.82008 | -0.02370 |
-| Promotion | `harbor-dawn` | 1 | 0.73784 | 0.86494 | +0.12710 |
-| Promotion | `science-fair` | 0 | 0.74774 | 0.82600 | +0.07826 |
-| Promotion | `science-fair` | 1 | 0.73876 | 0.75238 | +0.01362 |
-| Promotion | `tea-farm` | 0 | 0.82538 | 0.85942 | +0.03404 |
-| Promotion | `tea-farm` | 1 | 0.81822 | 0.79324 | -0.02498 |
-| Test | `autumn-orchard` | 0 | 0.75014 | 0.75182 | +0.00168 |
-| Test | `subway-musician` | 0 | 0.67998 | 0.69390 | +0.01392 |
-
-</details>
-
-<details>
-<summary>Selected segment comparison (kite-park) &amp; byte-level preview provenance</summary>
-
-The `kite-park` segment asks for a child in a green jacket catching a falling paper kite. Both clips below are complete second segments (Train seed 1):
-
-| Requested action | Base `d16c2e95` | Winner `c1912a62` |
-| --- | --- | --- |
-| Child holding a kite (`kite-park`) | <a href="docs/assets/media4.mp4#t=5.166667,10.333333"><img src="docs/previews/town-fair_d16c2e95_kite-park.webp" width="330" alt="Base town-fair kite-park"></a> | <a href="docs/assets/media7.mp4#t=5.166667,10.333333"><img src="docs/previews/town-fair_c1912a62_kite-park.webp" width="330" alt="Final winner town-fair kite-park"></a> |
-
-Full byte-proof hashes (`sha256(timeline.mp4) == sha256(mediaN.mp4)`), `ProjectSpec` check mechanics, budget breakdown (716 H3 calls), and known limitations are documented in [Longform Run `101416_1strun`](docs/experiments/longform-101416.md) and [preview provenance](docs/previews/provenance.json).
-
-</details>
 
 ---
 
